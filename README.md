@@ -1,6 +1,6 @@
 # 高校选课系统 · 实验一
 
-按照《实验指南一》接口契约 v1.1，在原 demo7 选课系统基础上统一重构。应用仅实现学生登录和浏览可选课程：两个静态页面、两个原生 Servlet，采用 View → Controller → Service → DAO 四层结构，共享指南给定的三个 Model。没有 Spring、ORM、JSON 库、连接池或前端框架，不包含选课写入、访客入口等本阶段未要求的功能。
+功能、技术环境和 Java 契约按照《实验指南一》接口契约 v1.1，在原 demo7 选课系统基础上统一重构。应用仅实现学生登录和浏览可选课程：两个静态页面、两个原生 Servlet，采用 View → Controller → Service → DAO 四层结构，共享指南给定的三个 Model。没有 Spring、ORM、JSON 库、连接池或前端框架，不包含选课写入、访客入口等本阶段未要求的功能。四个 ZIP 的交付结构按本人后续明确要求调整：Service 与 Model 同包，四包合起来包含完整项目源码、构建文件和数据库资料；这与指南原来的“每包一个层目录、不含公共 Model”等打包规则不同。
 
 ## 环境与目录
 
@@ -115,15 +115,19 @@ public List<Course> getAvailableCourses()
 
 ## 验收与四个 ZIP
 
-验收记录见 [CHECKS.md](CHECKS.md)。完成验收后从最终源目录生成四个 ZIP，逐文件比较路径和内容；它们与项目源码完全一致。每个 ZIP 只有一个顶层目录，没有再套项目名、src/main 或学号目录：
+验收记录见 [CHECKS.md](CHECKS.md)。按最新交付要求，四个 ZIP 合起来包含完整项目的全部 Java、HTML、CSS、JavaScript、Maven 构建文件、数据库初始化脚本、说明及截图。每个文件只归入一个 ZIP，保留相对于项目根目录的原始路径，内容与最终源码逐字节一致。
 
-| ZIP | 唯一顶层目录 | 内容 |
+| ZIP | 包内路径 | 内容 |
 | --- | --- | --- |
-| view.zip | webapp/ | index.html、courses.html、css/style.css、js/login.js、js/courses.js |
-| controller.zip | controller/ | LoginServlet.java、CourseServlet.java、JsonResponse.java |
-| service.zip | service/ | CourseService.java |
-| dao.zip | dao/ | CourseDao.java、Database.java、DataAccessException.java |
+| view.zip | src/main/webapp/、docs/ | 两个 HTML、CSS、两个 JS，以及运行截图 |
+| controller.zip | src/main/java/edu/course/controller/ | LoginServlet.java、CourseServlet.java、JsonResponse.java |
+| service.zip | src/main/java/edu/course/service/、src/main/java/edu/course/model/，以及根目录公共文件 | CourseService.java、三个公共 Model、pom.xml、README.md、CHECKS.md、.gitignore、.gitattributes |
+| dao.zip | src/main/java/edu/course/dao/、db/ | 三个 DAO 层源码、init.sql、数据库 README.md |
 
-公共 model/、pom.xml、db/、README 单独保留在完整项目中，不放进这四个压缩包。四个 ZIP 与 pom.xml 同级上传仓库根目录，不再合成总包。仓库不提交 target/、JDK、Tomcat、第三方 JAR、真实凭证或 IDE 缓存。
+Service 与 Model 只是放进同一个 ZIP；Java 包仍分别为 `edu.course.service` 和 `edu.course.model`，类、方法和字段契约均不改变。这里不再使用此前的 `service.zip → service/` 单层目录打包方式。
+
+还原方法：创建一个空目录，将四个 ZIP 全部解压到该目录，不选择“每个压缩包解压到各自同名文件夹”。解压后 `pom.xml` 应与 `src/`、`db/`、`docs/` 同级；使用 JDK 17、Maven 3.9.x 执行 `mvn clean package` 即可生成 WAR。数据库初始化、环境变量和部署步骤仍按上文执行。
+
+四个 ZIP 位于仓库根目录，与 pom.xml 同级，不再合成总包，也不互相嵌套。保留独立的完整源码树，便于 GitHub 浏览和后续开发。压缩包不包含 target/、.git/、IDE 配置、JDK、Tomcat、第三方 JAR、真实数据库凭证或本机运行数据。这些本机产物不是可交付源码；驱动仍由 Maven 获取，真实配置由运行者提供。
 
 AI 用于辅助约束核对、重构和测试；提交者仍须理解并对代码负责。已知问题及未完成事项以 CHECKS.md 的实测结果为准。
