@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>学生登录 · 选课系统</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/login.js" defer></script>
+</head>
+<body>
+<main class="login-card">
+    <p class="eyebrow">高校选课系统</p>
+    <h1>学生登录</h1>
+    <p class="description">登录后浏览当前有剩余名额的课程。</p>
+    <form id="login-form" method="post" action="./api/login" autocomplete="off">
+        <label for="student-id">学号</label>
+        <input id="student-id" name="studentId" type="text" required autocomplete="off">
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" required autocomplete="off">
+        <button id="login-button" type="submit">登录</button>
+    </form>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+</main>
+</body>
+</html>
