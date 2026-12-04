@@ -4,6 +4,7 @@ const message = document.querySelector('#message');
 const list = document.querySelector('#course-list');
 const emptyMessage = document.querySelector('#empty-message');
 const refreshButton = document.querySelector('#refresh-button');
+const studentInfo = document.querySelector('#student-info');
 const fields = ['courseId', 'courseName', 'teacherName', 'credits', 'capacity', 'remaining'];
 
 async function loadCourses() {
@@ -11,6 +12,8 @@ async function loadCourses() {
     message.textContent = '正在查询…';
     list.replaceChildren();
     emptyMessage.hidden = true;
+    studentInfo.hidden = true;
+    studentInfo.textContent = '';
     try {
         const response = await fetch('./api/courses', {credentials: 'same-origin'});
         const result = await response.json();
@@ -26,6 +29,15 @@ async function loadCourses() {
         if (response.status !== 200 || result.code !== 'SUCCESS' || !Array.isArray(result.data)) {
             message.textContent = '课程响应异常，请稍后重试。';
             return;
+        }
+        // 直接读取当前会话对应的服务端信息，刷新或切换账号后也不会显示旧姓名。
+        const studentId = decodeURIComponent((response.headers.get('X-Student-Id') || '').replace(/\+/g, ' '));
+        const studentName = decodeURIComponent((response.headers.get('X-Student-Name') || '').replace(/\+/g, ' '));
+        if (studentId) {
+            studentInfo.textContent = studentName
+                ? `当前学生：${studentName}（学号：${studentId}）`
+                : `当前学生学号：${studentId}`;
+            studentInfo.hidden = false;
         }
         for (const course of result.data) {
             const row = document.createElement('tr');

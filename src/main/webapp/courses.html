@@ -13,7 +13,8 @@
         <div><p class="eyebrow">高校选课系统</p><h1>可选课程</h1></div>
         <button id="refresh-button" type="button">刷新课程</button>
     </header>
-    <p class="description">显示当前有剩余名额的课程。刷新页面可重新查询。</p>
+    <p id="student-info" class="student-info" hidden></p>
+    <p class="description">仅显示有剩余名额的课程，满员课程不在列表中。刷新页面可重新查询。</p>
     <p id="message" class="message" role="status" aria-live="polite"></p>
     <div class="table-container">
         <table>

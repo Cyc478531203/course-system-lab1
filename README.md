@@ -100,7 +100,15 @@ public List<Course> getAvailableCourses()
 | 同上 | 没有有效会话 | 401 / UNAUTHORIZED |
 | 上述两个受支持方法 | 数据库或其他内部故障 | 500 / INTERNAL_ERROR |
 
-登录成功时先使旧 Session 失效，创建新 Session，保存 String 类型的 `studentId`，不活动超时 1800 秒。登录失败（400、401、500）也使旧会话失效。课程接口只调用 `getSession(false)` 检查已有会话，不创建匿名会话。Tomcat 自动管理 JSESSIONID Cookie，前端用同源请求自动携带；不手工处理会话 ID，不在 Storage、URL、控制台或页面保存密码、会话标识。表单不预填账号密码。
+登录成功时先使旧 Session 失效，创建新 Session，保存 String 类型的 `studentId` 及仅用于展示的 `studentName`，不活动超时 1800 秒。登录失败（400、401、500）也使旧会话失效。课程接口只调用 `getSession(false)` 检查已有会话，不创建匿名会话。Tomcat 自动管理 JSESSIONID Cookie，前端用同源请求自动携带；不手工处理会话 ID，不在 Storage、URL、控制台或页面保存密码、会话标识。表单不预填账号密码。
+
+### 当前学生展示与三门可选课程
+
+登录成功后，现有 courses.html 页面展示“当前学生：张三（学号：20260001）”或“当前学生：李四（学号：20260002）”。姓名取自 Service 返回的 Student，由服务器会话保存；GET 课程成功时，通过额外的 `X-Student-Id`、`X-Student-Name` 响应头提供展示信息，使用标准 URL 编码传输中文，前端解码后用 textContent 显示。课程响应的 JSON 仍严格保持指南的 `code/message/data` 结构及数组字段，没有增加 API、Model 字段或第三个网页。
+
+不在浏览器 Storage 中缓存账号或姓名，也不从 URL、用户输入或硬编码名单判断当前用户。刷新课程页、同一浏览器其他标签页切换登录账号后，展示信息随当前服务器会话重新获取；未登录时不返回个人信息。
+
+指南第 11 部分的 T07 明确要求课程响应包含 3 条，T08 明确排除满员 CS003，T12 明确“DAO 返回 4 门、Service 返回 3 门”。因此数据库有四门不代表可选课程页面应默认显示四门：CS003 的 remaining 为 0，必须被 Service 排除。T14 将其临时改为 1 后，下一请求应显示四门；恢复为 0 后回到三门。不能为展示四门而删除筛选规则或改动统一数据。
 
 ## DevTools 课堂演示
 

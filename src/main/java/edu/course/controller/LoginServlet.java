@@ -39,6 +39,7 @@ public class LoginServlet extends HttpServlet {
             }
             HttpSession session = request.getSession(true);
             session.setAttribute("studentId", student.studentId());
+            session.setAttribute("studentName", student.studentName());
             session.setMaxInactiveInterval(1800);
             JsonResponse.send(response, 200, "SUCCESS", "登录成功", JsonResponse.student(student));
         } catch (Exception exception) {
